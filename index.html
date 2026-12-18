@@ -797,6 +797,31 @@
 
             <!-- Contact Form -->
             <form id="contact-form" class="card contact-form" novalidate>
+              <input
+                type="hidden"
+                name="access_key"
+                value="0ed39d98-37f1-41a2-98e2-cfeb8d363f20"
+              />
+              <input
+                type="hidden"
+                name="subject"
+                value="New message from my portfolio"
+              />
+              <input
+                type="hidden"
+                name="from_name"
+                value="Portfolio Contact Form"
+              />
+              <!-- spam ကာကွယ်ရန် honeypot -->
+              <input
+                type="checkbox"
+                name="botcheck"
+                class="visually-hidden"
+                tabindex="-1"
+                autocomplete="off"
+                style="display: none"
+              />
+
               <div class="form-group">
                 <label for="contact-name" class="form-label">Name</label>
                 <input
@@ -857,7 +882,11 @@
                 ></p>
               </div>
 
-              <button type="submit" class="btn btn-primary submit-btn">
+              <button
+                type="submit"
+                id="submit-btn"
+                class="btn btn-primary submit-btn"
+              >
                 Send Message
               </button>
 

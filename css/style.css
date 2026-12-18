@@ -1735,3 +1735,7 @@ a {
     margin-left: 0;
   }
 }
+
+.form-status.is-error {
+  color: #dc2626;
+}

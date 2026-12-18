@@ -697,7 +697,17 @@ function initContactForm() {
     if (err) showError(msgInput, msgError, err);
   });
 
-  form.addEventListener("submit", (e) => {
+  const submitBtn = document.getElementById("submit-btn");
+  const defaultBtnText = submitBtn ? submitBtn.textContent : "Send Message";
+
+  function setStatus(text, isError) {
+    if (!statusBox) return;
+    statusBox.textContent = text;
+    statusBox.classList.toggle("is-error", Boolean(isError));
+    statusBox.hidden = false;
+  }
+
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (statusBox) statusBox.hidden = true;
 
@@ -723,16 +733,42 @@ function initContactForm() {
       return;
     }
 
-    form.reset();
-    updateCount();
+    // ပို့နေစဉ် ခလုတ်ကို ပိတ်ထားမယ် (နှစ်ခါနှိပ်တာ ကာကွယ်)
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+    }
 
-    if (statusBox) {
-      statusBox.textContent = "Demo only. Your message has not been sent.";
-      statusBox.hidden = false;
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(form),
+      });
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        form.reset();
+        updateCount();
+        setStatus("Thank you! Your message has been sent.", false);
+      } else {
+        setStatus(
+          "Something went wrong. Please email me directly at thoonphyo141@gmail.com.",
+          true,
+        );
+      }
+    } catch (error) {
+      setStatus(
+        "Network error. Please email me directly at thoonphyo141@gmail.com.",
+        true,
+      );
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = defaultBtnText;
+      }
     }
   });
-
-  updateCount();
 }
 
 /* ==================== Pointer effect ==================== */
